@@ -1,0 +1,15 @@
+{
+  "entrypoint": "node dist/index.js",
+  "idle": {
+    "n": 9,
+    "rss_mean_mib": 52.05164930555556,
+    "rss_peak_mib": 66.015625
+  },
+  "during": {
+    "n": 39,
+    "rss_mean_mib": 35.53685897435897,
+    "rss_peak_mib": 36.7890625
+  },
+  "window_seconds": 19.981494426727295,
+  "commands": 1129
+}

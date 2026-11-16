@@ -1,0 +1,139 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    networks:
+      - orchestreca_net
+
+  mosquitto:
+    image: ${MOSQUITTO_IMAGE:-eclipse-mosquitto:2}
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h 127.0.0.1 -t '$$SYS/broker/uptime' -C 1 -W 2 >/dev/null 2>&1 || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks:
+      - orchestreca_net
+
+  core_engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${CORE_HOST_PORT:-8000}:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - MQTT_BROKER=mosquitto
+      - DATABASE_URL=sqlite+aiosqlite:///./data/orchestreca.db
+      - USE_POLICY_CACHE=${USE_POLICY_CACHE:-1}
+      - ABLATE_DURATION=${ABLATE_DURATION:-0}
+      - ABLATE_CONFLICT=${ABLATE_CONFLICT:-0}
+      - ABLATE_AUDIT=${ABLATE_AUDIT:-0}
+      - METRICS_ENABLED=${METRICS_ENABLED:-1}
+      - LOG_LEVEL=${LOG_LEVEL:-WARNING}
+      - EVENT_TRANSPORT=${EVENT_TRANSPORT:-pubsub}
+      - EVENT_STREAM=${EVENT_STREAM:-orchestreca_events_stream}
+      - EVENT_CONSUMER_GROUP=${EVENT_CONSUMER_GROUP:-orchestreca_core}
+      - EVENT_CONSUMER_NAME=${EVENT_CONSUMER_NAME:-core-1}
+      - "EVENT_STREAM_START_ID=${EVENT_STREAM_START_ID:-$$}"
+      - EVENT_STREAM_MAXLEN=${EVENT_STREAM_MAXLEN:-0}
+      - EVENT_STREAM_RETRY_SEC=${EVENT_STREAM_RETRY_SEC:-30}
+      - ACTION_TRANSPORT=${ACTION_TRANSPORT:-pubsub}
+      - ACTION_STREAM=${ACTION_STREAM:-orchestreca_actions_stream}
+      - ACTION_STREAM_MAXLEN=${ACTION_STREAM_MAXLEN:-0}
+      - ACTION_RETRY_SEC=${ACTION_RETRY_SEC:-30}
+    cpus: 2.0
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/status', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+    volumes:
+      - ./policy_engine:/app/policy_engine
+      - ./data:/app/data
+    networks:
+      - orchestreca_net
+
+  # --- COMPETITOR BASELINE FOR EVALUATION ---
+  node-red:
+    image: nodered/node-red:3.1
+    container_name: orchestr_nodered
+    ports:
+      - "1880:1880"
+    environment:
+      - TZ=UTC
+      - NODE_RED_ENABLE_PROJECTS=false
+    cpus: 2.0
+    mem_limit: 512m
+    volumes:
+      - node-red-data:/data
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - orchestreca_net
+
+  go_mqtt_adapter:
+    build:
+      context: ./adapters/go_mqtt
+      dockerfile: Dockerfile
+    environment:
+      - REDIS_URL=redis:6379
+      - MQTT_BROKER=mosquitto:1883
+      - MQTT_SUBSCRIBE_TOPICS=${MQTT_SUBSCRIBE_TOPICS:-smart_building/sensor_benchmark}
+      - EVENT_TRANSPORT=${EVENT_TRANSPORT:-pubsub}
+      - EVENT_STREAM=${EVENT_STREAM:-orchestreca_events_stream}
+      - EVENT_STREAM_MAXLEN=${EVENT_STREAM_MAXLEN:-0}
+      - EVENT_STREAM_RETRY_SEC=${EVENT_STREAM_RETRY_SEC:-30}
+    depends_on:
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - orchestreca_net
+
+  action_executor:
+    build:
+      context: ./action_executor
+      dockerfile: Dockerfile
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - MQTT_BROKER=mqtt://mosquitto:1883
+      - ACTION_TRANSPORT=${ACTION_TRANSPORT:-pubsub}
+      - ACTION_STREAM=${ACTION_STREAM:-orchestreca_actions_stream}
+      - ACTION_CONSUMER_GROUP=${ACTION_CONSUMER_GROUP:-orchestreca_executor}
+      - ACTION_CONSUMER_NAME=${ACTION_CONSUMER_NAME:-executor-1}
+      - "ACTION_STREAM_START_ID=${ACTION_STREAM_START_ID:-$$}"
+      - ACTION_STREAM_MAXLEN=${ACTION_STREAM_MAXLEN:-0}
+    depends_on:
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - orchestreca_net
+
+networks:
+  orchestreca_net:
+    driver: bridge
+
+volumes:
+  node-red-data:

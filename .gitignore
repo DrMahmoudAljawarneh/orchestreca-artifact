@@ -1,0 +1,91 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.env
+.venv
+
+# Logs and databases
+*.log
+data/orchestreca.db
+orchestreca.db
+# Measurement data. The paper cites the per-trial JSON records and the
+# scalability CSV, so those are published; everything else stays local.
+measurements/*
+!measurements/*.json
+!measurements/*.csv
+
+# Merged/session results. Only the files the paper cites are published.
+# Pre-fix runs (shared MQTT client, host-contended host) stay local: they
+# inflated end-to-end latency and are referenced only as provenance.
+ablation_results*.json
+!ablation_results.json
+!ablation_results_headline_clean.json
+!ablation_results_uncached_clean.json
+*_shared_client.json
+*_hostcontended.json
+ablation_results_prev.json
+
+# Generated figures: regenerate with plot_ablation.py / make_fig3.py
+/ablation_overhead.pdf
+/ablation_overhead.png
+/comparison_latency.pdf
+/comparison_latency.png
+/utilization.png
+/scalability.png
+/fig2_utilization.pdf
+/fig2_utilization.png
+/fig3_scalability.pdf
+/fig3_scalability.png
+/fig4_latency.pdf
+/fig4_latency.png
+/architecture.png
+
+# Node modules
+node_modules/
+.npm/
+dist/
+build/
+
+# Go
+bin/
+pkg/
+
+# LaTeX / Paper (keep locally but ignore in git)
+paper/
+OrchestrECA_Paper.zip
+paper (2).zip
+paper.zip
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

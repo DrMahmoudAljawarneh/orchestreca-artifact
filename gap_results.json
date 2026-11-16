@@ -1,0 +1,88 @@
+{
+  "probe": "Redis restart at t=4s during 1000 MQTT events at 100 RPS",
+  "configs": {
+    "pubsub": [
+      {
+        "core_events_processed": 1000,
+        "probes_with_command": 691,
+        "probes_missing_command": 309,
+        "stream_xlen_after": 5000,
+        "group_lag_after": 0,
+        "pending_after": 0
+      },
+      {
+        "core_events_processed": 999,
+        "probes_with_command": 999,
+        "probes_missing_command": 1,
+        "stream_xlen_after": 5999,
+        "group_lag_after": 0,
+        "pending_after": 0
+      },
+      {
+        "core_events_processed": 999,
+        "probes_with_command": 999,
+        "probes_missing_command": 1,
+        "stream_xlen_after": 6998,
+        "group_lag_after": 0,
+        "pending_after": 0
+      }
+    ],
+    "stream_no_producer_retry": [
+      {
+        "core_events_processed": 1000,
+        "probes_with_command": 1000,
+        "probes_missing_command": 0,
+        "stream_xlen_after": 7998,
+        "group_lag_after": 0,
+        "pending_after": 0
+      },
+      {
+        "core_events_processed": 998,
+        "probes_with_command": 998,
+        "probes_missing_command": 2,
+        "stream_xlen_after": 8996,
+        "group_lag_after": 0,
+        "pending_after": 0
+      },
+      {
+        "core_events_processed": 993,
+        "probes_with_command": 993,
+        "probes_missing_command": 7,
+        "stream_xlen_after": 9989,
+        "group_lag_after": 0,
+        "pending_after": 0
+      }
+    ],
+    "stream_with_producer_retry": [
+      {
+        "core_events_processed": 1000,
+        "probes_with_command": 1000,
+        "probes_missing_command": 0,
+        "stream_xlen_after": 10989,
+        "group_lag_after": 0,
+        "pending_after": 0
+      },
+      {
+        "core_events_processed": 1000,
+        "probes_with_command": 1000,
+        "probes_missing_command": 0,
+        "stream_xlen_after": 11989,
+        "group_lag_after": 0,
+        "pending_after": 0
+      },
+      {
+        "core_events_processed": 1000,
+        "probes_with_command": 1000,
+        "probes_missing_command": 0,
+        "stream_xlen_after": 12989,
+        "group_lag_after": 0,
+        "pending_after": 0
+      }
+    ]
+  },
+  "original_probe": {
+    "probes_with_command": 880,
+    "probes_missing_command": 120,
+    "note": "earlier ad-hoc probe, contiguous 1.2 s gap"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "rate_hz": 50,
+  "n_events": 1000,
+  "window_seconds": 19.980526447296143,
+  "injection_start": 1794816307.2393315,
+  "injection_end": 1794816327.219858,
+  "containers": {
+    "mosquitto": {
+      "rss_mean_mib": 4.335436698717949,
+      "rss_peak_mib": 5.05078125,
+      "anon_mean_mib": 2.3287259615384617,
+      "n": 39
+    },
+    "adapter": {
+      "rss_mean_mib": 4.816005608974359,
+      "rss_peak_mib": 6.265625,
+      "anon_mean_mib": 3.719451121794872,
+      "n": 39
+    },
+    "redis": {
+      "rss_mean_mib": 4.546173878205129,
+      "rss_peak_mib": 5.11328125,
+      "anon_mean_mib": 3.023737980769231,
+      "n": 39
+    },
+    "core": {
+      "rss_mean_mib": 63.74168669871795,
+      "rss_peak_mib": 64.6171875,
+      "anon_mean_mib": 60.04086538461539,
+      "n": 39
+    },
+    "executor": {
+      "rss_mean_mib": 281.68519631410254,
+      "rss_peak_mib": 307.7109375,
+      "anon_mean_mib": 267.78986378205127,
+      "n": 39
+    }
+  },
+  "stack_rss_mean_mib": 359.12449919871796,
+  "stack_rss_peak_mib": 383.99609375,
+  "commands": 1135
+}

@@ -1,0 +1,59 @@
+{
+  "entrypoint": "node dist/index.js",
+  "idle": {
+    "current_mib": {
+      "mean": 48.86414930555556,
+      "max": 66.1796875
+    },
+    "anon_mib": {
+      "mean": 44.813802083333336,
+      "max": 62.26171875
+    },
+    "file_mib": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_file_mib": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "slab_mib": {
+      "mean": 1.4153048197428386,
+      "max": 1.4175033569335938
+    },
+    "working_set_mib": {
+      "mean": 48.86414930555556,
+      "max": 66.1796875
+    }
+  },
+  "during": {
+    "current_mib": {
+      "mean": 35.42416158536585,
+      "max": 37.01953125
+    },
+    "anon_mib": {
+      "mean": 30.951791158536587,
+      "max": 32.18359375
+    },
+    "file_mib": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_file_mib": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "slab_mib": {
+      "mean": 1.4143753051757812,
+      "max": 1.4143753051757812
+    },
+    "working_set_mib": {
+      "mean": 35.42416158536585,
+      "max": 37.01953125
+    }
+  },
+  "n_idle": 18,
+  "n_during": 41,
+  "commands": 1135,
+  "window_seconds": 24.372650384902954
+}

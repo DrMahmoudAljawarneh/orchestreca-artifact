@@ -1,0 +1,6 @@
+# Host-side dependencies for the measurement harness and the figure scripts.
+# The application's own dependencies are in requirements.txt.
+paho-mqtt>=2.0
+matplotlib>=3.7
+numpy>=1.24
+scipy>=1.10
