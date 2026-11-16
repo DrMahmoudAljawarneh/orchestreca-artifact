@@ -463,6 +463,7 @@ def main() -> None:
         help="plot a run that crashed before writing complete=true",
     )
     args = parser.parse_args()
+    args.outdir.mkdir(parents=True, exist_ok=True)
     data = load(args.results)
     if not data.get("complete") and not args.allow_partial:
         raise SystemExit(
