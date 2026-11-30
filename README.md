@@ -112,7 +112,7 @@ A full re-measurement takes about an hour on the documented testbed; see
 ## 📖 Citation
 
 If you use OrchestrECA in your research, please cite our upcoming paper:
-*(Citation details will be updated upon IEEE publication)*
+*(Citation details will be updated upon publication)*
 
 ## 📄 License
 
